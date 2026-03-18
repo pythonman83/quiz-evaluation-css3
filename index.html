@@ -1,0 +1,2136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Testez vos connaissances MOIS 2 avec 30 questions interactives : CSS Avancé, Responsive, Figma, JavaScript, Accessibilité. Obtenez votre certificat de réussite !">
+    <meta name="keywords" content="quiz MOIS 2, quiz CSS avancé, quiz Flexbox, quiz Grid, quiz Responsive, quiz Figma, test développeur web, formation DWWM, MODE 83">
+    <meta name="author" content="Jean-Claude Ferré - MODE 83">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Quiz Final MOIS 2 - CSS Avancé & Maquettage - Formation DWWM MODE 83">
+    <meta property="og:description" content="30 questions pour valider vos compétences du MOIS 2">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net/npm">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Bootstrap 5.3.0 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" crossorigin="anonymous">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="shortcut icon" href="images/favicon2.webp" type="image/x-icon">
+
+    <title>Quiz final MOIS 2 - CSS Avancé & Maquettage - Formation DWWM MODE 83 | 30 Questions</title>
+
+    <style>
+        /* ========================================
+           VARIABLES CSS
+           ======================================== */
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --success: #10b981;
+            --success-light: #d1fae5;
+            --danger: #ef4444;
+            --danger-light: #fee2e2;
+            --text-dark: #0f172a;
+            --text-black: #000000;
+            --bg-white: #ffffff;
+            --bg-gray: #f1f5f9;
+            --accent-cyan: #06b6d4;
+            --accent-purple: #8b5cf6;
+        }
+        
+        /* ========================================
+           BASE - TEXTE NOIR PARTOUT PAR DÉFAUT
+           ======================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            color: #0f172a !important;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        
+        /* FORCER LE TEXTE NOIR PARTOUT */
+        body, body *, 
+        .quiz-container, .quiz-container *,
+        .answer-btn, .answer-btn *,
+        .question-text, .question-text *,
+        .answers-grid, .answers-grid *,
+        .answer-text {
+            color: #000000 !important;
+        }
+        
+        /* Skip Link */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #3b82f6;
+            color: white !important;
+            padding: 8px 16px;
+            text-decoration: none;
+            font-weight: 700;
+            z-index: 10000;
+        }
+        
+        .skip-link:focus {
+            top: 0;
+        }
+        
+        /* ========================================
+           HEADER
+           ======================================== */
+        .header {
+            background: linear-gradient(135deg, #3b82f6, #06b6d4);
+            color: white !important;
+            padding: 2rem 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            margin-bottom: 2rem;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            color: white !important;
+        }
+        
+        .header-subtitle {
+            font-size: 1.1rem;
+            color: white !important;
+            opacity: 0.95;
+        }
+        
+        /* ========================================
+           SCREENS
+           ======================================== */
+        .screen {
+            display: none;
+        }
+        
+        .screen.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* ========================================
+           START SCREEN
+           ======================================== */
+        .start-screen {
+            background: white;
+            padding: 3rem;
+            border-radius: 1rem;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .quiz-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .start-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #0f172a !important;
+            margin-bottom: 1rem;
+        }
+        
+        .start-description {
+            font-size: 1.1rem;
+            color: #475569 !important;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        
+        .quiz-info {
+            background: #f1f5f9;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            margin-bottom: 2rem;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
+            color: #0f172a !important;
+        }
+        
+        .info-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .info-item i {
+            color: #3b82f6 !important;
+            font-size: 1.25rem;
+        }
+        
+        .best-score {
+            background: linear-gradient(135deg, rgba(59,130,246,0.1), rgba(6,182,212,0.1));
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .best-score-text {
+            font-size: 0.9rem;
+            color: #475569 !important;
+            margin-bottom: 0.25rem;
+        }
+        
+        .best-score-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #3b82f6 !important;
+        }
+        
+        .btn-start {
+            background: linear-gradient(135deg, #3b82f6, #06b6d4);
+            color: white !important;
+            border: none;
+            padding: 1rem 3rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 16px rgba(59,130,246,0.4);
+        }
+        
+        .btn-start:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(59,130,246,0.5);
+        }
+        
+        /* ========================================
+           QUIZ CONTAINER
+           ======================================== */
+        .quiz-container {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* Progress */
+        .progress-section {
+            margin-bottom: 2rem;
+        }
+        
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #475569 !important;
+        }
+        
+        .progress-bar-container {
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 1rem;
+            overflow: hidden;
+        }
+        
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6, #06b6d4);
+            border-radius: 1rem;
+            transition: width 0.4s ease;
+        }
+        
+        /* Category Badge */
+        .category-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(59,130,246,0.1), rgba(6,182,212,0.1));
+            color: #3b82f6 !important;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            border: 2px solid rgba(59,130,246,0.3);
+        }
+        
+        /* Question */
+        .question-section {
+            margin-bottom: 2rem;
+        }
+        
+        .question-number {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #3b82f6 !important;
+            margin-bottom: 0.75rem;
+        }
+        
+        .question-text {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #0f172a !important;
+            line-height: 1.4;
+            margin-bottom: 2rem;
+        }
+        
+        /* Answers */
+        .answers-grid {
+            display: grid;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .answer-btn {
+            background: white;
+            border: 2px solid #e2e8f0;
+            padding: 1.25rem;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .answer-btn:hover {
+            border-color: #3b82f6;
+            background: #f0f9ff;
+            transform: translateX(5px);
+        }
+        
+        .answer-letter {
+            background: #f1f5f9;
+            color: #475569 !important;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+        
+        .answer-text {
+            flex: 1;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #0f172a !important;
+        }
+        
+        .answer-btn.correct {
+            background: var(--success-light);
+            border-color: var(--success);
+            pointer-events: none;
+        }
+        
+        .answer-btn.correct .answer-letter {
+            background: var(--success);
+            color: white !important;
+        }
+        
+        .answer-btn.wrong {
+            background: var(--danger-light);
+            border-color: var(--danger);
+            pointer-events: none;
+        }
+        
+        .answer-btn.wrong .answer-letter {
+            background: var(--danger);
+            color: white !important;
+        }
+        
+        .answer-btn.disabled {
+            pointer-events: none;
+            opacity: 0.6;
+        }
+        
+        /* Navigation */
+        .quiz-navigation {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .btn-quiz {
+            flex: 1;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 0.75rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-next {
+            background: linear-gradient(135deg, #3b82f6, #06b6d4);
+            color: white !important;
+        }
+        
+        .btn-next:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(59,130,246,0.4);
+        }
+        
+        .btn-next:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        /* ========================================
+           RESULTS SCREEN
+           ======================================== */
+        .results-screen {
+            background: white;
+            padding: 3rem;
+            border-radius: 1rem;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .results-icon {
+            font-size: 6rem;
+            margin-bottom: 1rem;
+        }
+        
+        .results-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #0f172a !important;
+            margin-bottom: 1rem;
+        }
+        
+        .results-score {
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #3b82f6, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+        
+        .results-message {
+            font-size: 1.2rem;
+            color: #475569 !important;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        
+        .results-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: #f1f5f9;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #64748b !important;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #0f172a !important;
+        }
+        
+        .stat-correct {
+            color: var(--success) !important;
+        }
+        
+        .stat-wrong {
+            color: var(--danger) !important;
+        }
+        
+        /* Certificate */
+        .certificate {
+            background: linear-gradient(135deg, rgba(59,130,246,0.1), rgba(6,182,212,0.1));
+            border: 2px solid #3b82f6;
+            padding: 2rem;
+            border-radius: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .certificate-icon {
+            font-size: 3rem;
+            color: #3b82f6 !important;
+            margin-bottom: 1rem;
+        }
+        
+        .certificate-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #0f172a !important;
+            margin-bottom: 0.5rem;
+        }
+        
+        .certificate-text {
+            color: #475569 !important;
+            line-height: 1.6;
+        }
+        
+        /* Wrong Answers Review */
+        .wrong-answers {
+            text-align: left;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px solid #e2e8f0;
+        }
+        
+        .wrong-answers-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #0f172a !important;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .wrong-answer-item {
+            background: #fef2f2;
+            border: 2px solid #fecaca;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .wrong-answer-question {
+            font-weight: 700;
+            color: #0f172a !important;
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+        }
+        
+        .wrong-answer-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .wrong-answer-detail {
+            display: flex;
+            align-items: start;
+            gap: 0.5rem;
+        }
+        
+        .wrong-answer-label {
+            font-weight: 700;
+            min-width: 140px;
+            color: #64748b !important;
+        }
+        
+        .wrong-answer-value {
+            color: #0f172a !important;
+        }
+        
+        .wrong-answer-correct {
+            color: var(--success) !important;
+            font-weight: 600;
+        }
+        
+        .wrong-answer-incorrect {
+            color: var(--danger) !important;
+            font-weight: 600;
+        }
+        
+        /* Results Buttons */
+        .results-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .btn-results {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 0.75rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-restart {
+            background: linear-gradient(135deg, #3b82f6, #06b6d4);
+            color: white !important;
+        }
+        
+        .btn-restart:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(59,130,246,0.4);
+        }
+        
+        .btn-review {
+            background: white;
+            color: #3b82f6 !important;
+            border: 2px solid #3b82f6;
+        }
+        
+        .btn-review:hover {
+            background: #f0f9ff;
+        }
+        
+        /* ========================================
+           ACTION BAR (Accueil + Reset)
+           ======================================== */
+        .action-bar {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 1000;
+        }
+        
+        .action-btn {
+            background: white;
+            border: 2px solid #e2e8f0;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .action-btn:hover {
+            background: #3b82f6;
+            border-color: #3b82f6;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(59,130,246,0.3);
+        }
+        
+        .action-btn:hover i {
+            color: white !important;
+        }
+        
+        .action-btn i {
+            font-size: 1.5rem;
+            color: #3b82f6 !important;
+            transition: color 0.3s ease;
+        }
+        
+        /* ========================================
+           MODALS
+           ======================================== */
+        .quiz-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10000;
+        }
+        
+        .quiz-modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(8px);
+        }
+        
+        .modal-content {
+            position: relative;
+            background: white;
+            padding: 2.5rem;
+            border-radius: 1rem;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: modalSlideIn 0.3s ease;
+        }
+        
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        
+        .modal-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        
+        .modal-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #0f172a !important;
+            margin-bottom: 1rem;
+        }
+        
+        .modal-text {
+            font-size: 1.1rem;
+            color: #64748b !important;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .modal-btn {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 0.75rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-btn-cancel {
+            background: #f1f5f9;
+            color: #64748b !important;
+        }
+        
+        .modal-btn-cancel:hover {
+            background: #e2e8f0;
+        }
+        
+        .modal-btn-confirm {
+            background: linear-gradient(135deg, #3b82f6, #06b6d4);
+            color: white !important;
+        }
+        
+        .modal-btn-confirm:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(59,130,246,0.3);
+        }
+        
+        /* ========================================
+           ELEVATOR BUTTON (Retour en haut)
+           ======================================== */
+        .elevator-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #3b82f6, #06b6d4);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(59,130,246,0.4);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            transition: all 0.3s ease;
+        }
+        
+        .elevator-btn.show {
+            display: flex;
+        }
+        
+        .elevator-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 32px rgba(59,130,246,0.5);
+        }
+        
+        .elevator-icon {
+            font-size: 2rem;
+            color: white !important;
+        }
+        
+        .elevator-btn.climbing {
+            animation: elevator-climb 2s ease-in-out;
+        }
+        
+        @keyframes elevator-climb {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0); }
+        }
+        
+        .elevator-btn.arrived {
+            animation: elevator-ding 0.6s ease;
+        }
+        
+        @keyframes elevator-ding {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.2); }
+            50% { transform: scale(0.9); }
+            75% { transform: scale(1.1); }
+        }
+        
+        /* Progress indicator inside button */
+        .elevator-progress {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%;
+            height: 80%;
+            border-radius: 50%;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            display: none;
+        }
+        
+        .elevator-btn.climbing .elevator-progress {
+            display: block;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        
+        .elevator-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        .progress-text {
+            position: absolute;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: white !important;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: none;
+        }
+        
+        .elevator-btn.climbing .progress-text {
+            display: block;
+        }
+        
+        .progress-fill {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 0 0 50px 50px;
+            transition: width 0.1s linear;
+        }
+        
+        /* ========================================
+           RESPONSIVE
+           ======================================== */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .header-subtitle {
+                font-size: 1rem;
+            }
+            
+            .start-screen,
+            .quiz-container,
+            .results-screen {
+                padding: 2rem 1.5rem;
+            }
+            
+            .start-title {
+                font-size: 1.5rem;
+            }
+            
+            .question-text {
+                font-size: 1.2rem;
+            }
+            
+            .results-title {
+                font-size: 2rem;
+            }
+            
+            .results-score {
+                font-size: 3rem;
+            }
+            
+            .results-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-bar {
+                top: 10px;
+                right: 10px;
+            }
+            
+            .action-btn {
+                width: 45px;
+                height: 45px;
+            }
+            
+            .action-btn i {
+                font-size: 1.2rem;
+            }
+            
+            .elevator-btn {
+                width: 60px;
+                height: 60px;
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .elevator-icon {
+                font-size: 1.8rem;
+            }
+        }
+        
+        /* ========================================
+           ANIMATIONS
+           ======================================== */
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .animate-pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        /* ========================================
+           PRINT STYLES
+           ======================================== */
+        @media print {
+            .action-bar,
+            .elevator-btn,
+            .btn-start,
+            .btn-quiz,
+            .btn-results,
+            .quiz-navigation {
+                display: none !important;
+            }
+            
+            body {
+                background: white;
+            }
+            
+            .quiz-container,
+            .results-screen {
+                box-shadow: none;
+                border: 1px solid #e2e8f0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip Link pour l'accessibilité -->
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+    
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1>
+                <i class="bi bi-layers-fill"></i>
+                Quiz final MOIS 2
+            </h1>
+            <p class="header-subtitle">
+                CSS avancé & maquettage - Formation DWWM MODE 83
+            </p>
+        </div>
+    </header>
+    
+    <!-- Action Bar (Accueil + Reset) -->
+    <div class="action-bar">
+        <button id="homeBtn" class="action-btn" aria-label="Retour à l'accueil" title="Retour à l'accueil">
+            <i class="bi bi-house-fill"></i>
+        </button>
+        <button id="resetBtn" class="action-btn" aria-label="Réinitialiser le quiz" title="Réinitialiser le quiz">
+            <i class="bi bi-arrow-clockwise"></i>
+        </button>
+    </div>
+    
+    <!-- Main Content -->
+    <main id="main-content" class="container py-5">
+        
+        <!-- START SCREEN -->
+        <div id="startScreen" class="screen active">
+            <div class="start-screen">
+                <div class="quiz-icon">📐</div>
+                <h2 class="start-title">Testez vos connaissances du MOIS 2</h2>
+                <p class="start-description">
+                    Évaluez votre maîtrise des concepts avancés de CSS, du responsive design, 
+                    du maquettage Figma, des bases JavaScript et de l'accessibilité web.
+                </p>
+                
+                <div class="quiz-info">
+                    <div class="info-item">
+                        <i class="bi bi-question-circle-fill"></i>
+                        <span>30 questions</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="bi bi-clock-fill"></i>
+                        <span>~15 minutes</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="bi bi-award-fill"></i>
+                        <span>Certificat si ≥ 80%</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="bi bi-laptop-fill"></i>
+                        <span>5 catégories : CSS, Responsive, Figma, JS, A11y</span>
+                    </div>
+                </div>
+                
+                <div id="bestScoreDisplay" class="best-score" style="display:none;">
+                    <div class="best-score-text">Votre meilleur score</div>
+                    <div class="best-score-value" id="bestScoreValue">--</div>
+                </div>
+                
+                <button id="startBtn" class="btn-start" aria-label="Démarrer le quiz">
+                    <i class="bi bi-play-fill"></i>
+                    Démarrer le quiz
+                </button>
+            </div>
+        </div>
+        
+        <!-- QUIZ SCREEN -->
+        <div id="quizScreen" class="screen">
+            <div class="quiz-container">
+                <!-- Progress -->
+                <div class="progress-section">
+                    <div class="progress-info">
+                        <span id="progressText">Question 1 sur 30</span>
+                        <span id="scoreText">Score : 0/30</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div id="progressBar" class="progress-bar-fill" style="width: 3.33%;"></div>
+                    </div>
+                </div>
+                
+                <!-- Category Badge -->
+                <div id="categoryBadge" class="category-badge">
+                    <i class="bi bi-tag-fill"></i>
+                    <span id="categoryText">Catégorie</span>
+                </div>
+                
+                <!-- Question -->
+                <div class="question-section">
+                    <div class="question-number" id="questionNumber">Question 1</div>
+                    <h2 class="question-text" id="questionText">Question sera affichée ici</h2>
+                </div>
+                
+                <!-- Answers -->
+                <div id="answersContainer" class="answers-grid">
+                    <!-- Les réponses seront générées dynamiquement -->
+                </div>
+                
+                <!-- Navigation -->
+                <div class="quiz-navigation">
+                    <button id="nextBtn" class="btn-quiz btn-next" disabled>
+                        Question suivante
+                        <i class="bi bi-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- RESULTS SCREEN -->
+        <div id="resultsScreen" class="screen">
+            <div class="results-screen">
+                <div id="resultsIcon" class="results-icon">🎉</div>
+                <h2 class="results-title">Quiz terminé !</h2>
+                <div class="results-score" id="finalScore">0/30</div>
+                <p class="results-message" id="resultsMessage">Message personnalisé ici</p>
+                
+                <!-- Stats -->
+                <div class="results-stats">
+                    <div class="stat-card">
+                        <div class="stat-label">Bonnes réponses</div>
+                        <div class="stat-value stat-correct" id="correctCount">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Mauvaises réponses</div>
+                        <div class="stat-value stat-wrong" id="wrongCount">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Pourcentage</div>
+                        <div class="stat-value" id="percentageScore">0%</div>
+                    </div>
+                </div>
+                
+                <!-- Certificate (si score >= 80%) -->
+                <div id="certificateSection" class="certificate" style="display:none;">
+                    <div class="certificate-icon">🏆</div>
+                    <h3 class="certificate-title">
+                        Certificat de Réussite MOIS 2 Obtenu !
+                    </h3>
+                    <p class="certificate-text">
+                        Vous avez validé vos compétences du MOIS 2 en développement web. 
+                        Vous êtes prêt(e) pour le MOIS 3 : JavaScript avancé !
+                    </p>
+                </div>
+                
+                <!-- Wrong Answers Review -->
+                <div id="wrongAnswersSection" class="wrong-answers" style="display:none;">
+                    <h3 class="wrong-answers-title">
+                        <i class="bi bi-x-circle-fill" style="color: var(--danger);"></i>
+                        Questions à revoir
+                    </h3>
+                    <div id="wrongAnswersList">
+                        <!-- Les questions manquées seront générées dynamiquement -->
+                    </div>
+                </div>
+                
+                <!-- Buttons -->
+                <div class="results-buttons">
+                    <button id="restartBtn" class="btn-results btn-restart">
+                        <i class="bi bi-arrow-clockwise"></i>
+                        Recommencer
+                    </button>
+                    <button id="reviewBtn" class="btn-results btn-review" style="display:none;">
+                        <i class="bi bi-eye-fill"></i>
+                        Revoir mes erreurs
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+    </main>
+    
+    <!-- Modal Retour Accueil -->
+    <div id="homeModal" class="quiz-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-icon">🏠</div>
+            <h3 class="modal-title">Retour à l'accueil</h3>
+            <p class="modal-text">
+                Êtes-vous sûr de vouloir retourner à l'accueil ? 
+                Votre progression en cours sera perdue.
+            </p>
+            <div class="modal-buttons">
+                <button class="modal-btn modal-btn-cancel" onclick="closeHomeModal()">
+                    Annuler
+                </button>
+                <button class="modal-btn modal-btn-confirm" onclick="confirmHome()">
+                    Confirmer
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal Reset -->
+    <div id="resetModal" class="quiz-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-icon">🔄</div>
+            <h3 class="modal-title">Réinitialiser le quiz</h3>
+            <p class="modal-text">
+                Êtes-vous sûr de vouloir réinitialiser complètement le quiz ? 
+                Votre progression et votre meilleur score seront effacés.
+            </p>
+            <div class="modal-buttons">
+                <button class="modal-btn modal-btn-cancel" onclick="closeResetModal()">
+                    Annuler
+                </button>
+                <button class="modal-btn modal-btn-confirm" onclick="confirmReset()">
+                    Réinitialiser
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Elevator Button (Retour en haut) -->
+    <button id="elevatorBtn" class="elevator-btn" aria-label="Retour en haut de page">
+        <div class="elevator-particles"></div>
+        <i class="bi bi-arrow-up elevator-icon"></i>
+        <div class="elevator-progress"></div>
+        <span class="progress-text">0%</span>
+        <div class="progress-fill"></div>
+    </button>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+    
+    <!-- QUIZ JAVASCRIPT -->
+    <script>
+    /* ========================================
+       DONNÉES DU QUIZ - 30 QUESTIONS MOIS 2
+       ======================================== */
+    const questions = [
+        // CSS AVANCÉ - FLEXBOX (6 questions)
+        {
+            question: "Quelle propriété CSS permet de créer un conteneur Flexbox ?",
+            answers: [
+                "display: flexbox;",
+                "display: flex;",
+                "flex-container: true;",
+                "layout: flex;"
+            ],
+            correct: 1,
+            category: "CSS Avancé - Flexbox"
+        },
+        {
+            question: "Que fait la propriété 'justify-content: space-between;' ?",
+            answers: [
+                "Distribue l'espace également entre tous les éléments",
+                "Centre les éléments",
+                "Place les éléments aux extrémités avec espacement égal entre eux",
+                "Aligne les éléments en colonne"
+            ],
+            correct: 2,
+            category: "CSS Avancé - Flexbox"
+        },
+        {
+            question: "Quelle propriété permet de changer la direction des éléments flex ?",
+            answers: [
+                "flex-direction",
+                "flex-flow",
+                "flex-orientation",
+                "direction"
+            ],
+            correct: 0,
+            category: "CSS Avancé - Flexbox"
+        },
+        {
+            question: "Que signifie 'align-items: center;' dans Flexbox ?",
+            answers: [
+                "Centre les éléments horizontalement",
+                "Centre les éléments verticalement (sur l'axe transversal)",
+                "Centre les éléments dans les deux directions",
+                "Aligne les éléments au début du conteneur"
+            ],
+            correct: 1,
+            category: "CSS Avancé - Flexbox"
+        },
+        {
+            question: "Quelle valeur de 'flex-wrap' permet aux éléments de passer à la ligne ?",
+            answers: [
+                "flex-wrap: no-wrap;",
+                "flex-wrap: wrap;",
+                "flex-wrap: break;",
+                "flex-wrap: auto;"
+            ],
+            correct: 1,
+            category: "CSS Avancé - Flexbox"
+        },
+        {
+            question: "Que fait la propriété 'flex: 1;' sur un élément flex ?",
+            answers: [
+                "Définit une largeur fixe de 1px",
+                "Permet à l'élément de grandir pour remplir l'espace disponible",
+                "Crée un flex container",
+                "Aligne l'élément au centre"
+            ],
+            correct: 1,
+            category: "CSS Avancé - Flexbox"
+        },
+        
+        // CSS AVANCÉ - GRID (6 questions)
+        {
+            question: "Comment déclare-t-on un conteneur CSS Grid ?",
+            answers: [
+                "display: grid;",
+                "layout: grid;",
+                "grid: true;",
+                "display: css-grid;"
+            ],
+            correct: 0,
+            category: "CSS Avancé - Grid"
+        },
+        {
+            question: "Quelle propriété définit les colonnes d'une grille ?",
+            answers: [
+                "grid-columns",
+                "grid-template-columns",
+                "columns",
+                "grid-cols"
+            ],
+            correct: 1,
+            category: "CSS Avancé - Grid"
+        },
+        {
+            question: "Que signifie 'grid-template-columns: repeat(3, 1fr);' ?",
+            answers: [
+                "3 colonnes de 1 pixel chacune",
+                "3 colonnes de largeur égale",
+                "3 lignes de hauteur égale",
+                "Répète le contenu 3 fois"
+            ],
+            correct: 1,
+            category: "CSS Avancé - Grid"
+        },
+        {
+            question: "Quelle propriété permet de définir l'espacement entre les cellules d'une grille ?",
+            answers: [
+                "grid-spacing",
+                "gap",
+                "margin",
+                "grid-padding"
+            ],
+            correct: 1,
+            category: "CSS Avancé - Grid"
+        },
+        {
+            question: "Que fait 'grid-column: 1 / 3;' sur un élément de grille ?",
+            answers: [
+                "Place l'élément dans la colonne 1",
+                "Place l'élément dans la colonne 3",
+                "Fait occuper à l'élément les colonnes 1 et 2",
+                "Crée 3 colonnes"
+            ],
+            correct: 2,
+            category: "CSS Avancé - Grid"
+        },
+        {
+            question: "Quelle unité représente une fraction de l'espace disponible dans Grid ?",
+            answers: [
+                "px",
+                "%",
+                "fr",
+                "em"
+            ],
+            correct: 2,
+            category: "CSS Avancé - Grid"
+        },
+        
+        // CSS AVANCÉ - ANIMATIONS (6 questions)
+        {
+            question: "Quelle propriété CSS crée une transition entre deux états ?",
+            answers: [
+                "animation",
+                "transition",
+                "transform",
+                "change"
+            ],
+            correct: 1,
+            category: "CSS Avancé - Animations"
+        },
+        {
+            question: "Comment définit-on des étapes d'animation en CSS ?",
+            answers: [
+                "Avec @keyframes",
+                "Avec @animation",
+                "Avec @steps",
+                "Avec @frames"
+            ],
+            correct: 0,
+            category: "CSS Avancé - Animations"
+        },
+        {
+            question: "Quelle propriété fait tourner un élément de 45 degrés ?",
+            answers: [
+                "rotate: 45deg;",
+                "transform: rotate(45deg);",
+                "rotation: 45deg;",
+                "spin: 45deg;"
+            ],
+            correct: 1,
+            category: "CSS Avancé - Animations"
+        },
+        {
+            question: "Que signifie 'transition: all 0.3s ease;' ?",
+            answers: [
+                "Anime toutes les propriétés en 3 secondes",
+                "Anime toutes les propriétés en 0.3 seconde avec facilité",
+                "Anime seulement la propriété 'all'",
+                "Désactive toutes les transitions"
+            ],
+            correct: 1,
+            category: "CSS Avancé - Animations"
+        },
+        {
+            question: "Quelle valeur d'animation-iteration-count fait boucler l'animation indéfiniment ?",
+            answers: [
+                "forever",
+                "infinite",
+                "repeat",
+                "loop"
+            ],
+            correct: 1,
+            category: "CSS Avancé - Animations"
+        },
+        {
+            question: "Comment agrandir un élément de 20% avec transform ?",
+            answers: [
+                "transform: scale(1.2);",
+                "transform: grow(120%);",
+                "transform: size(1.2);",
+                "scale: 120%;"
+            ],
+            correct: 0,
+            category: "CSS Avancé - Animations"
+        },
+        
+        // RESPONSIVE DESIGN (6 questions)
+        {
+            question: "Que signifie l'approche 'Mobile-first' ?",
+            answers: [
+                "Développer d'abord pour mobile puis adapter pour desktop",
+                "Développer uniquement pour mobile",
+                "Tester d'abord sur mobile",
+                "Donner la priorité aux tablettes"
+            ],
+            correct: 0,
+            category: "Responsive Design"
+        },
+        {
+            question: "Quelle balise meta est essentielle pour le responsive design ?",
+            answers: [
+                "meta responsive",
+                "meta viewport",
+                "meta mobile",
+                "meta screen"
+            ],
+            correct: 1,
+            category: "Responsive Design"
+        },
+        {
+            question: "Comment créer une media query pour les écrans de moins de 768px ?",
+            answers: [
+                "@media (width < 768px) { }",
+                "@media screen and (max-width: 768px) { }",
+                "@media mobile (max-width: 768px) { }",
+                "@screen (max-width: 768px) { }"
+            ],
+            correct: 1,
+            category: "Responsive Design"
+        },
+        {
+            question: "Quelle unité CSS est relative à la largeur de la fenêtre ?",
+            answers: [
+                "em",
+                "rem",
+                "vw",
+                "px"
+            ],
+            correct: 2,
+            category: "Responsive Design"
+        },
+        {
+            question: "Que signifie un breakpoint à 1024px ?",
+            answers: [
+                "Point où l'écran casse",
+                "Largeur minimale de l'écran",
+                "Seuil où le design s'adapte (changement de mise en page)",
+                "Taille maximale de l'écran"
+            ],
+            correct: 2,
+            category: "Responsive Design"
+        },
+        {
+            question: "Quelle propriété CSS permet d'adapter automatiquement les images ?",
+            answers: [
+                "img-responsive: true;",
+                "max-width: 100%; height: auto;",
+                "responsive: auto;",
+                "width: adaptive;"
+            ],
+            correct: 1,
+            category: "Responsive Design"
+        },
+        
+        // FIGMA & MAQUETTAGE (3 questions)
+        {
+            question: "Qu'est-ce qu'un wireframe ?",
+            answers: [
+                "Une maquette haute fidélité",
+                "Un schéma fonctionnel simple (structure sans design)",
+                "Un prototype interactif",
+                "Une version finale du design"
+            ],
+            correct: 1,
+            category: "Figma & Maquettage"
+        },
+        {
+            question: "Quelle est la différence entre un mockup et un prototype ?",
+            answers: [
+                "Aucune différence",
+                "Le mockup est statique, le prototype est interactif",
+                "Le prototype est statique, le mockup est interactif",
+                "Le mockup est en noir et blanc"
+            ],
+            correct: 1,
+            category: "Figma & Maquettage"
+        },
+        {
+            question: "À quoi servent les composants (components) dans Figma ?",
+            answers: [
+                "À créer des animations",
+                "À réutiliser des éléments d'interface",
+                "À exporter du code",
+                "À gérer les couleurs"
+            ],
+            correct: 1,
+            category: "Figma & Maquettage"
+        },
+        
+        // ACCESSIBILITÉ (3 questions)
+        {
+            question: "Que signifie l'acronyme A11y ?",
+            answers: [
+                "Accessibility (11 lettres entre A et y)",
+                "Algorithm version 11",
+                "Available 11 years",
+                "Automated layout"
+            ],
+            correct: 0,
+            category: "Accessibilité"
+        },
+        {
+            question: "Quel attribut HTML décrit une image pour les lecteurs d'écran ?",
+            answers: [
+                "title",
+                "alt",
+                "description",
+                "aria-label"
+            ],
+            correct: 1,
+            category: "Accessibilité"
+        },
+        {
+            question: "Quel est le ratio de contraste minimum recommandé (WCAG AA) ?",
+            answers: [
+                "2:1",
+                "3:1",
+                "4.5:1",
+                "7:1"
+            ],
+            correct: 2,
+            category: "Accessibilité"
+        }
+    ];
+    
+    /* ========================================
+       VARIABLES GLOBALES DU QUIZ
+       ======================================== */
+    let currentQuestionIndex = 0;
+    let score = 0;
+    let answered = false;
+    let wrongAnswers = [];
+    
+    /* ========================================
+       GESTION DES ÉCRANS
+       ======================================== */
+    function showScreen(screenId) {
+        // Masquer tous les écrans
+        document.querySelectorAll('.screen').forEach(screen => {
+            screen.classList.remove('active');
+        });
+        
+        // Afficher l'écran demandé
+        document.getElementById(screenId).classList.add('active');
+        
+        // Scroll en haut
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    
+    /* ========================================
+       LOCAL STORAGE - MEILLEUR SCORE
+       ======================================== */
+    function saveBestScore(newScore) {
+        const bestScore = localStorage.getItem('bestScoreMois2');
+        if (!bestScore || newScore > parseInt(bestScore)) {
+            localStorage.setItem('bestScoreMois2', newScore);
+            return true; // Nouveau record
+        }
+        return false;
+    }
+    
+    function loadBestScore() {
+        const bestScore = localStorage.getItem('bestScoreMois2');
+        if (bestScore) {
+            document.getElementById('bestScoreDisplay').style.display = 'block';
+            document.getElementById('bestScoreValue').textContent = `${bestScore}/30`;
+        }
+    }
+    
+    /* ========================================
+       DÉMARRER LE QUIZ
+       ======================================== */
+    document.getElementById('startBtn').addEventListener('click', function() {
+        console.log('🎯 Démarrage du quiz MOIS 2...');
+        
+        // Réinitialiser les variables
+        currentQuestionIndex = 0;
+        score = 0;
+        answered = false;
+        wrongAnswers = [];
+        
+        // Afficher l'écran du quiz
+        showScreen('quizScreen');
+        
+        // Charger la première question
+        loadQuestion();
+    });
+    
+    /* ========================================
+       CHARGER UNE QUESTION
+       ======================================== */
+    function loadQuestion() {
+        if (currentQuestionIndex >= questions.length) {
+            showResults();
+            return;
+        }
+        
+        const question = questions[currentQuestionIndex];
+        answered = false;
+        
+        // Mettre à jour la progression
+        const progress = ((currentQuestionIndex + 1) / questions.length) * 100;
+        document.getElementById('progressBar').style.width = progress + '%';
+        document.getElementById('progressText').textContent = `Question ${currentQuestionIndex + 1} sur ${questions.length}`;
+        document.getElementById('scoreText').textContent = `Score : ${score}/${questions.length}`;
+        
+        // Afficher la catégorie
+        document.getElementById('categoryText').textContent = question.category;
+        
+        // Afficher la question
+        document.getElementById('questionNumber').textContent = `Question ${currentQuestionIndex + 1}`;
+        document.getElementById('questionText').textContent = question.question;
+        
+        // Générer les réponses
+        const answersContainer = document.getElementById('answersContainer');
+        answersContainer.innerHTML = '';
+        
+        const letters = ['A', 'B', 'C', 'D'];
+        question.answers.forEach((answer, index) => {
+            const answerBtn = document.createElement('button');
+            answerBtn.className = 'answer-btn';
+            answerBtn.innerHTML = `
+                <div class="answer-letter">${letters[index]}</div>
+                <div class="answer-text">${answer}</div>
+            `;
+            answerBtn.addEventListener('click', () => selectAnswer(index));
+            answersContainer.appendChild(answerBtn);
+        });
+        
+        // Désactiver le bouton suivant
+        document.getElementById('nextBtn').disabled = true;
+        
+        console.log(`📝 Question ${currentQuestionIndex + 1}/${questions.length} chargée`);
+    }
+    
+    /* ========================================
+       SÉLECTIONNER UNE RÉPONSE
+       ======================================== */
+    function selectAnswer(selectedIndex) {
+        if (answered) return;
+        
+        answered = true;
+        const question = questions[currentQuestionIndex];
+        const answerBtns = document.querySelectorAll('.answer-btn');
+        
+        // Vérifier si la réponse est correcte
+        const isCorrect = selectedIndex === question.correct;
+        
+        if (isCorrect) {
+            score++;
+            answerBtns[selectedIndex].classList.add('correct');
+            console.log('✅ Bonne réponse !');
+        } else {
+            answerBtns[selectedIndex].classList.add('wrong');
+            answerBtns[question.correct].classList.add('correct');
+            
+            // Enregistrer la mauvaise réponse
+            wrongAnswers.push({
+                question: question.question,
+                category: question.category,
+                userAnswer: question.answers[selectedIndex],
+                correctAnswer: question.answers[question.correct]
+            });
+            
+            console.log('❌ Mauvaise réponse');
+        }
+        
+        // Désactiver tous les boutons
+        answerBtns.forEach(btn => btn.classList.add('disabled'));
+        
+        // Activer le bouton suivant
+        document.getElementById('nextBtn').disabled = false;
+        
+        // Mettre à jour le score
+        document.getElementById('scoreText').textContent = `Score : ${score}/${questions.length}`;
+    }
+    
+    /* ========================================
+       QUESTION SUIVANTE
+       ======================================== */
+    document.getElementById('nextBtn').addEventListener('click', function() {
+        currentQuestionIndex++;
+        loadQuestion();
+    });
+    
+    /* ========================================
+       AFFICHER LES RÉSULTATS
+       ======================================== */
+    function showResults() {
+        console.log('🏁 Fin du quiz - Affichage des résultats');
+        
+        // Calculer le pourcentage
+        const percentage = Math.round((score / questions.length) * 100);
+        
+        // Afficher l'écran des résultats
+        showScreen('resultsScreen');
+        
+        // Afficher le score
+        document.getElementById('finalScore').textContent = `${score}/${questions.length}`;
+        document.getElementById('correctCount').textContent = score;
+        document.getElementById('wrongCount').textContent = questions.length - score;
+        document.getElementById('percentageScore').textContent = percentage + '%';
+        
+        // Message personnalisé et icône
+        let message = '';
+        let icon = '';
+        
+        if (percentage >= 90) {
+            icon = '🏆';
+            message = 'Score exceptionnel ! Vous maîtrisez parfaitement le MOIS 2. Vous êtes prêt(e) pour le MOIS 3 !';
+        } else if (percentage >= 80) {
+            icon = '🎉';
+            message = 'Excellent travail ! Vous avez validé les compétences du MOIS 2. Continuez comme ça !';
+            document.getElementById('certificateSection').style.display = 'block';
+        } else if (percentage >= 70) {
+            icon = '👍';
+            message = 'Bon travail ! Vous avez validé les compétences essentielles du MOIS 2. Revoyez les questions manquées.';
+        } else if (percentage >= 60) {
+            icon = '📚';
+            message = 'C\'est un bon début. Révisez les concepts du MOIS 2 et réessayez pour améliorer votre score.';
+        } else {
+            icon = '💪';
+            message = 'Prenez le temps de revoir le cours complet du MOIS 2 et recommencez. La pratique est la clé !';
+        }
+        
+        document.getElementById('resultsIcon').textContent = icon;
+        document.getElementById('resultsMessage').textContent = message;
+        
+        // Afficher le certificat si score >= 80%
+        if (percentage >= 80) {
+            document.getElementById('certificateSection').style.display = 'block';
+        }
+        
+        // Afficher les questions manquées si > 0
+        if (wrongAnswers.length > 0) {
+            document.getElementById('wrongAnswersSection').style.display = 'block';
+            document.getElementById('reviewBtn').style.display = 'flex';
+            
+            const wrongAnswersList = document.getElementById('wrongAnswersList');
+            wrongAnswersList.innerHTML = '';
+            
+            wrongAnswers.forEach((wa, index) => {
+                const item = document.createElement('div');
+                item.className = 'wrong-answer-item';
+                item.innerHTML = `
+                    <div class="wrong-answer-question">
+                        ${index + 1}. ${wa.question}
+                    </div>
+                    <div class="wrong-answer-details">
+                        <div class="wrong-answer-detail">
+                            <span class="wrong-answer-label">📁 Catégorie :</span>
+                            <span class="wrong-answer-value">${wa.category}</span>
+                        </div>
+                        <div class="wrong-answer-detail">
+                            <span class="wrong-answer-label">❌ Votre réponse :</span>
+                            <span class="wrong-answer-value wrong-answer-incorrect">${wa.userAnswer}</span>
+                        </div>
+                        <div class="wrong-answer-detail">
+                            <span class="wrong-answer-label">✅ Bonne réponse :</span>
+                            <span class="wrong-answer-value wrong-answer-correct">${wa.correctAnswer}</span>
+                        </div>
+                    </div>
+                `;
+                wrongAnswersList.appendChild(item);
+            });
+        }
+        
+        // Sauvegarder le meilleur score
+        const isNewRecord = saveBestScore(score);
+        if (isNewRecord) {
+            console.log('🏆 Nouveau record ! Score : ' + score);
+        }
+        
+        console.log(`📊 Résultats : ${score}/${questions.length} (${percentage}%)`);
+    }
+    
+    /* ========================================
+       RECOMMENCER LE QUIZ
+       ======================================== */
+    document.getElementById('restartBtn').addEventListener('click', function() {
+        console.log('🔄 Recommencer le quiz');
+        
+        currentQuestionIndex = 0;
+        score = 0;
+        answered = false;
+        wrongAnswers = [];
+        
+        showScreen('startScreen');
+        loadBestScore();
+    });
+    
+    /* ========================================
+       REVOIR LES ERREURS
+       ======================================== */
+    document.getElementById('reviewBtn').addEventListener('click', function() {
+        const wrongAnswersSection = document.getElementById('wrongAnswersSection');
+        wrongAnswersSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    
+    /* ========================================
+       INITIALISATION AU CHARGEMENT
+       ======================================== */
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('%c ✅ Quiz MOIS 2 - 30 QUESTIONS ', 'background: #10b981; color: white; font-size: 18px; font-weight: bold; padding: 12px; border-radius: 5px;');
+        console.log('%c 📐 CSS Avancé & Maquettage ', 'background: #3b82f6; color: white; font-size: 14px; padding: 8px; border-radius: 3px;');
+        console.log(' ');
+        console.log('📚 Catégories : Flexbox, Grid, Animations, Responsive, Figma, Accessibilité');
+        console.log(' ');
+        
+        // Charger le meilleur score
+        loadBestScore();
+    });
+    </script>
+    
+    <!-- ELEVATOR BUTTON SCRIPT -->
+    <script>
+    /* ========================================
+       ELEVATOR BUTTON - RETOUR EN HAUT
+       ======================================== */
+    
+    // Web Audio API pour les sons
+    let audioContext;
+    
+    function initAudio() {
+        if (!audioContext) {
+            audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        }
+    }
+    
+    // SON DE DÉPART - "DING"
+    function playStartSound() {
+        initAudio();
+        
+        const oscillator = audioContext.createOscillator();
+        const gainNode = audioContext.createGain();
+        
+        oscillator.connect(gainNode);
+        gainNode.connect(audioContext.destination);
+        
+        oscillator.frequency.setValueAtTime(1000, audioContext.currentTime);
+        gainNode.gain.setValueAtTime(0.8, audioContext.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+        
+        oscillator.type = 'sine';
+        oscillator.start(audioContext.currentTime);
+        oscillator.stop(audioContext.currentTime + 0.3);
+        
+        console.log('🔊 Son de départ : DING !');
+    }
+    
+    // SON D'ARRIVÉE - "DING DONG"
+    function playArrivalSound() {
+        initAudio();
+        
+        // Premier "DING"
+        const osc1 = audioContext.createOscillator();
+        const gain1 = audioContext.createGain();
+        
+        osc1.connect(gain1);
+        gain1.connect(audioContext.destination);
+        
+        osc1.frequency.setValueAtTime(1200, audioContext.currentTime);
+        gain1.gain.setValueAtTime(0.9, audioContext.currentTime);
+        gain1.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.2);
+        
+        osc1.type = 'sine';
+        osc1.start(audioContext.currentTime);
+        osc1.stop(audioContext.currentTime + 0.2);
+        
+        // Deuxième "DONG" (plus grave)
+        const osc2 = audioContext.createOscillator();
+        const gain2 = audioContext.createGain();
+        
+        osc2.connect(gain2);
+        gain2.connect(audioContext.destination);
+        
+        osc2.frequency.setValueAtTime(900, audioContext.currentTime + 0.15);
+        gain2.gain.setValueAtTime(0.9, audioContext.currentTime + 0.15);
+        gain2.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.45);
+        
+        osc2.type = 'sine';
+        osc2.start(audioContext.currentTime + 0.15);
+        osc2.stop(audioContext.currentTime + 0.45);
+        
+        console.log('🔔 Son d\'arrivée : DING DONG !');
+    }
+    
+    // Variables
+    const elevatorBtn = document.getElementById('elevatorBtn');
+    let isScrolling = false;
+    
+    // Afficher/Masquer le bouton selon le scroll
+    window.addEventListener('scroll', () => {
+        if (window.pageYOffset > 300) {
+            elevatorBtn.classList.add('show');
+        } else {
+            elevatorBtn.classList.remove('show');
+        }
+    });
+    
+    // Fonction de scroll avec effet ascenseur
+    elevatorBtn.addEventListener('click', () => {
+        if (isScrolling) return;
+        
+        isScrolling = true;
+        elevatorBtn.classList.add('climbing');
+        
+        // 🔊 SON DE DÉPART
+        playStartSound();
+        
+        const startPosition = window.pageYOffset;
+        const duration = 2000; // 2 secondes
+        const startTime = performance.now();
+        
+        // Créer des particules
+        createParticles();
+        
+        function animateScroll(currentTime) {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            
+            // Easing function (ease-in-out)
+            const easing = progress < 0.5
+                ? 4 * progress * progress * progress
+                : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+            
+            const position = startPosition * (1 - easing);
+            window.scrollTo(0, position);
+            
+            // Mettre à jour la progression
+            const progressPercent = Math.round(progress * 100);
+            const progressText = document.querySelector('.progress-text');
+            const progressFill = document.querySelector('.progress-fill');
+            
+            if (progressText) progressText.textContent = progressPercent + '%';
+            if (progressFill) progressFill.style.width = progressPercent + '%';
+            
+            if (progress < 1) {
+                requestAnimationFrame(animateScroll);
+            } else {
+                // ARRIVÉE EN HAUT
+                elevatorBtn.classList.remove('climbing');
+                elevatorBtn.classList.add('arrived');
+                
+                // 🔔 SON D'ARRIVÉE
+                playArrivalSound();
+                
+                // Reset après animation
+                setTimeout(() => {
+                    elevatorBtn.classList.remove('arrived');
+                    isScrolling = false;
+                    
+                    // Reset progression
+                    if (progressText) progressText.textContent = '0%';
+                    if (progressFill) progressFill.style.width = '0%';
+                }, 600);
+            }
+        }
+        
+        requestAnimationFrame(animateScroll);
+    });
+    
+    // Créer des particules pendant la montée
+    function createParticles() {
+        const particlesContainer = document.querySelector('.elevator-particles');
+        particlesContainer.innerHTML = '';
+        
+        for (let i = 0; i < 15; i++) {
+            const particle = document.createElement('div');
+            particle.style.position = 'absolute';
+            particle.style.width = '4px';
+            particle.style.height = '4px';
+            particle.style.background = 'rgba(255, 255, 255, 0.8)';
+            particle.style.borderRadius = '50%';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = '100%';
+            particle.style.boxShadow = '0 0 10px rgba(255, 255, 255, 0.8)';
+            
+            particlesContainer.appendChild(particle);
+            
+            // Animer la particule vers le haut
+            const duration = 1 + Math.random() * 1;
+            const delay = Math.random() * 0.5;
+            
+            particle.animate([
+                { transform: 'translateY(0)', opacity: 0 },
+                { transform: 'translateY(-300px)', opacity: 1 },
+                { transform: 'translateY(-600px)', opacity: 0 }
+            ], {
+                duration: duration * 1000,
+                delay: delay * 1000,
+                easing: 'ease-out'
+            });
+        }
+    }
+    
+    console.log('🚀 Bouton Elevator Premium chargé avec succès !');
+    console.log('🔊 Sons : Web Audio API (DING au départ / DING DONG à l\'arrivée)');
+    </script>
+    
+    <!-- QUIZ ACTIONS (Accueil + Reset) -->
+    <script>
+    /* ========================================
+       FONCTIONS QUIZ ACTIONS
+       ======================================== */
+    
+    // === BOUTON ACCUEIL === //
+    document.getElementById('homeBtn').addEventListener('click', function() {
+        // Si on est déjà sur l'écran d'accueil, ne rien faire
+        const startScreen = document.getElementById('startScreen');
+        if (startScreen && startScreen.classList.contains('active')) {
+            console.log('Déjà sur l\'écran d\'accueil');
+            return;
+        }
+        
+        // Afficher la modal de confirmation
+        document.getElementById('homeModal').classList.add('show');
+    });
+    
+    function closeHomeModal() {
+        document.getElementById('homeModal').classList.remove('show');
+    }
+    
+    function confirmHome() {
+        console.log('🏠 Retour à l\'accueil du quiz');
+        
+        // Fermer la modal
+        closeHomeModal();
+        
+        // Réinitialiser les écrans
+        showScreen('startScreen');
+        
+        // Scroll en haut
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    
+    // === BOUTON RESET === //
+    document.getElementById('resetBtn').addEventListener('click', function() {
+        // Afficher la modal de confirmation
+        document.getElementById('resetModal').classList.add('show');
+    });
+    
+    function closeResetModal() {
+        document.getElementById('resetModal').classList.remove('show');
+    }
+    
+    function confirmReset() {
+        console.log('🔄 Réinitialisation complète du quiz');
+        
+        // Fermer la modal
+        closeResetModal();
+        
+        // Effacer le meilleur score
+        localStorage.removeItem('bestScoreMois2');
+        
+        // Réinitialiser toutes les variables
+        currentQuestionIndex = 0;
+        score = 0;
+        answered = false;
+        wrongAnswers = [];
+        
+        // Retour à l'écran d'accueil
+        showScreen('startScreen');
+        
+        // Recharger (masquer) le meilleur score
+        document.getElementById('bestScoreDisplay').style.display = 'none';
+        
+        // Scroll en haut
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        
+        console.log('✅ Quiz réinitialisé avec succès');
+    }
+    
+    // === FERMETURE MODAL EN CLIQUANT SUR L'OVERLAY === //
+    document.querySelectorAll('.modal-overlay').forEach(overlay => {
+        overlay.addEventListener('click', function() {
+            this.parentElement.classList.remove('show');
+        });
+    });
+    
+    // === FERMETURE MODAL AVEC ECHAP === //
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            document.querySelectorAll('.quiz-modal').forEach(modal => {
+                modal.classList.remove('show');
+            });
+        }
+    });
+    
+    console.log('🎮 Barre d\'actions Quiz chargée : Accueil + Reset disponibles');
+    </script>
+</body>
+</html>
